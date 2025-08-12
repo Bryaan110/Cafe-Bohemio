@@ -305,79 +305,83 @@
 <!-- Menu End -->
 
 
-<!-- Reservation Start -->
-<div class="container-fluid my-5">
-    <div class="container">
+    <!-- Reservation Start -->
+    <div class="container-fluid my-5">
+      <div class="container">
         <div class="reservation position-relative overlay-top overlay-bottom">
-            <div class="row align-items-center">
-                <!-- Promoción e información -->
-                <div class="col-lg-6 my-5 my-lg-0">
-                    <div class="p-5">
-                        <div class="mb-4">
-                            <h1 class="display-3 text-primary">30% OFF</h1>
-                            <h1 class="text-white">En tu primera visita</h1>
-                        </div>
-                        <p class="text-white" style="text-align: justify;">
-                            Reserva tu mesa online y disfruta de un ambiente acogedor con prioridad en atención. 
-                            Ideal para quienes buscan comodidad y una experiencia única.
-                        </p>
-                        <ul class="list-inline text-white m-0">
-                            <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Espacio exclusivo para ti</li>
-                            <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Descuento especial</li>
-                            <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Acceso prioritario</li>
-                        </ul>
-                    </div>
+          <div class="row align-items-center">
+            <!-- Promoción e información -->
+            <div class="col-lg-6 my-5 my-lg-0">
+              <div class="p-5">
+                <div class="mb-4">
+                  <h1 class="display-3 text-primary">30% OFF</h1>
+                  <h1 class="text-white">En tu primera visita</h1>
                 </div>
-
-                <!-- Formulario de reservación -->
-                <div class="col-lg-6">
-                    <div class="text-center p-5" style="background: rgba(51, 33, 29, .8);">
-                        <h1 class="text-white mb-4 mt-5">Reserva tu Mesa</h1>
-                        <form id="formReservacion" class="mb-5" action="guardar_reservacion.php" method="POST">
-                            <div class="form-group">
-                                <input type="text" name="nombre" class="form-control bg-transparent border-primary p-4" placeholder="Nombre completo" required />
-                            </div>
-                            <div class="form-group">
-                                <input type="email" name="correo" class="form-control bg-transparent border-primary p-4" placeholder="Correo electrónico" required />
-                            </div>
-                            <div class="form-group">
-                                <input type="date" name="fecha" class="form-control bg-transparent border-primary p-4" required />
-                            </div>
-                            <div class="form-group">
-                                <input type="time" name="hora" class="form-control bg-transparent border-primary p-4" required />
-                            </div>
-                            <div class="form-group">
-                                <select name="personas" class="custom-select bg-transparent border-primary px-4" style="height: 49px;" required>
-                                    <option selected disabled>¿Para cuántas personas?</option>
-                                    <option value="1">1 persona</option>
-                                    <option value="2">2 personas</option>
-                                    <option value="3">3 personas</option>
-                                    <option value="4">4 personas</option>
-                                    <option value="5">Más de 4</option>
-                                </select>
-                            </div>
-                            <div>
-                                <button class="btn btn-primary btn-block font-weight-bold py-3" type="submit">Reservar Ahora</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+                <p class="text-white" style="text-align: justify;">
+                  Reserva tu mesa online y disfruta de un ambiente acogedor con prioridad en atención.
+                  Ideal para quienes buscan comodidad y una experiencia única.
+                </p>
+                <ul class="list-inline text-white m-0">
+                  <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Espacio exclusivo para ti</li>
+                  <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Descuento especial</li>
+                  <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Acceso prioritario</li>
+                </ul>
+              </div>
             </div>
+
+            <!-- Formulario de reservación (Netlify) -->
+            <div class="col-lg-6">
+              <div class="text-center p-5" style="background: rgba(51, 33, 29, .8);">
+                <h1 class="text-white mb-4 mt-5">Reserva tu Mesa</h1>
+
+                <form
+                  id="formReservacionHome"
+                  name="reservacion_home"
+                  method="POST"
+                  action="/gracias.html"
+                  netlify
+                  netlify-honeypot="bot-field"
+                  class="mb-5"
+                >
+                  <input type="hidden" name="form-name" value="reservacion_home">
+                  <p style="display:none">
+                    <label>No llenar este campo: <input name="bot-field" /></label>
+                  </p>
+
+                  <div class="form-group">
+                    <input type="text" name="nombre" class="form-control bg-transparent border-primary p-4" placeholder="Nombre completo" required />
+                  </div>
+                  <div class="form-group">
+                    <input type="email" name="correo" class="form-control bg-transparent border-primary p-4" placeholder="Correo electrónico" required />
+                  </div>
+                  <div class="form-group">
+                    <input type="date" name="fecha" class="form-control bg-transparent border-primary p-4" required />
+                  </div>
+                  <div class="form-group">
+                    <input type="time" name="hora" class="form-control bg-transparent border-primary p-4" required />
+                  </div>
+                  <div class="form-group">
+                    <select name="personas" class="custom-select bg-transparent border-primary px-4" style="height: 49px;" required>
+                      <option selected disabled value="">¿Para cuántas personas?</option>
+                      <option value="1">1 persona</option>
+                      <option value="2">2 personas</option>
+                      <option value="3">3 personas</option>
+                      <option value="4">4 personas</option>
+                      <option value="5">Más de 4</option>
+                    </select>
+                  </div>
+                  <div>
+                    <button class="btn btn-primary btn-block font-weight-bold py-3" type="submit">Reservar Ahora</button>
+                  </div>
+                </form>
+
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </div>
-</div>
-
-<!-- Script para limpiar y mostrar alerta -->
-<script>
-  document.getElementById('formReservacion').addEventListener('submit', function(e) {
-    setTimeout(() => {
-      this.reset();  // Limpia el formulario después de enviar
-    }, 500);  // Da tiempo al envío
-  });
-</script>
-
-
-<!-- Reservation End -->
+    <!-- Reservation End -->
 
 
 
@@ -506,9 +510,8 @@
 <!-- Footer End -->
 
 
-    <!-- Back to Top -->
+      <!-- Back to Top -->
     <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
-
 
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
@@ -520,12 +523,49 @@
     <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
     <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
 
-    <!-- Contact Javascript File -->
-    <script src="mail/jqBootstrapValidation.min.js"></script>
-    <script src="mail/contact.js"></script>
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Script PDF + envío Netlify -->
+    <script>
+      const formHome = document.getElementById('formReservacionHome');
+      if (formHome) {
+        formHome.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const datos = new FormData(formHome);
+          const nombre    = datos.get('nombre')    || '';
+          const correo    = datos.get('correo')    || '';
+          const fecha     = datos.get('fecha')     || '';
+          const hora      = datos.get('hora')      || '';
+          const personas  = datos.get('personas')  || '';
+          const emision   = new Date().toLocaleString();
+
+          try {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            doc.setFontSize(16);
+            doc.text('Confirmación de Reservación - Café Bohemio', 10, 20);
+            doc.setFontSize(12);
+            doc.text(`Fecha de emisión: ${emision}`, 10, 30);
+            doc.text(`Nombre: ${nombre}`, 10, 40);
+            doc.text(`Correo: ${correo}`, 10, 50);
+            doc.text(`Fecha reservación: ${fecha}`, 10, 60);
+            doc.text(`Hora reservación: ${hora}`, 10, 70);
+            doc.text(`Personas: ${personas}`, 10, 80);
+            doc.text('¡Gracias por reservar con nosotros!', 10, 95);
+            doc.save('reservacion_cafe_bohemio.pdf');
+          } catch (err) {
+            console.warn('No se pudo generar el PDF:', err);
+          }
+
+          setTimeout(() => formHome.submit(), 250);
+          setTimeout(() => formHome.reset(), 500);
+        });
+      }
+    </script>
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
 </body>
-
 </html>
